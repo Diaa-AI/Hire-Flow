@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - HireFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-bar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="top-bar-right">
+                    <button class="notification-btn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <span class="user-name" id="userName">User</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <hr>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-area" id="contentArea">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Account Profile</h1>
+                        <p class="text-muted" style="margin-top: 4px;">Manage your representative credentials, contact preferences, and security.</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: flex-start;">
+                    <!-- User Profile Card -->
+                    <div class="card" style="text-align: center; padding: 30px 24px;">
+                        <div class="user-avatar" id="profileBigAvatar" style="width: 80px; height: 80px; font-size: 2rem; margin: 0 auto 16px; background: var(--primary); color: white;">
+                            SM
+                        </div>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; margin: 0;" id="profileCardName">User Name</h2>
+                        <div style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: 4px;" id="profileCardCompany">Agency / Department</div>
+                        <div style="margin-top: 12px;">
+                            <span class="badge badge-active" id="profileRoleBadge">Role</span>
+                        </div>
+
+                        <hr style="border: none; border-top: 1px solid var(--border); margin: 20px 0;">
+
+                        <div style="text-align: left; font-size: 0.8125rem; color: var(--text-secondary);">
+                            <div style="margin-bottom: 10px;">
+                                <i class="fas fa-id-badge" style="width: 20px; color: var(--text-muted);"></i>
+                                <span id="profileUserId">USR001</span>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <i class="fas fa-envelope" style="width: 20px; color: var(--text-muted);"></i>
+                                <span id="profileUserEmail">email@example.com</span>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <i class="fas fa-phone" style="width: 20px; color: var(--text-muted);"></i>
+                                <span id="profileUserPhone">+1-555-0101</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-calendar" style="width: 20px; color: var(--text-muted);"></i>
+                                Member since <span id="profileUserJoined">Jan 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Edit Forms -->
+                    <div>
+                        <!-- Personal Info Edit Form -->
+                        <div class="card" style="margin-bottom: 24px;">
+                            <div class="card-header">
+                                <h3>Edit Personal & Contact Details</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="editProfileForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Full Name *</label>
+                                            <input type="text" class="form-control" id="formProfileName" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Email Address *</label>
+                                            <input type="email" class="form-control" id="formProfileEmail" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Phone Number *</label>
+                                            <input type="text" class="form-control" id="formProfilePhone" required>
+                                        </div>
+                                        <div class="form-group" id="brokerCompanyFieldGroup" style="display: none;">
+                                            <label class="form-label">Agency Company Name</label>
+                                            <input type="text" class="form-control" id="formProfileCompany">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Professional Bio / Notes</label>
+                                        <textarea class="form-control" id="formProfileBio" rows="3" placeholder="Brief professional overview or responsibilities..."></textarea>
+                                    </div>
+
+                                    <div style="text-align: right; margin-top: 16px;">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Save Profile Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Change Password Card (Demo) -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Security & Authentication</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="changePasswordForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Current Password</label>
+                                            <input type="password" class="form-control" id="currentPass" placeholder="••••••••">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">New Password</label>
+                                            <input type="password" class="form-control" id="newPass" placeholder="••••••••">
+                                        </div>
+                                    </div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 16px;">
+                                        Demo passwords are stored securely in local browser state.
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <button type="submit" class="btn btn-secondary">
+                                            <i class="fas fa-key"></i> Update Password
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Reusable Confirm Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3>Confirm Action</h3>
+                <button class="modal-close" onclick="App.closeModal('confirmModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeModal('confirmModal')">Cancel</button>
+                <button class="btn btn-danger" id="confirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Core Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/services.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/app.js"></script>
+
+    <!-- Page Specific Script -->
+    <script src="../js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HireFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* ── Login Page Styles ─────────────────────────────────────────── */
+        body {
+            font-family: var(--font, 'Inter', sans-serif);
+            background: var(--bg, #f1f5f9);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 460px;
+            padding: 24px;
+        }
+
+        .login-card {
+            background: var(--card-bg, #ffffff);
+            border-radius: var(--radius, 12px);
+            box-shadow: var(--shadow-lg, 0 4px 6px rgba(0,0,0,0.1));
+            border: 1px solid var(--border, #e2e8f0);
+            padding: 40px 36px;
+        }
+
+        /* ── Header ────────────────────────────────────────────────────── */
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header .login-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text, #1e293b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .login-header .login-logo i {
+            color: var(--primary, #3b82f6);
+        }
+
+        .login-header .login-subtitle {
+            color: var(--text-secondary, #64748b);
+            font-size: 0.9375rem;
+        }
+
+        /* ── Form ──────────────────────────────────────────────────────── */
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            font-size: 0.875rem;
+            color: var(--text, #1e293b);
+        }
+
+        .login-form .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border, #e2e8f0);
+            border-radius: var(--radius-sm, 8px);
+            font-size: 0.875rem;
+            font-family: inherit;
+            color: var(--text, #1e293b);
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .login-form .form-control:focus {
+            border-color: var(--primary, #3b82f6);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Password field wrapper with toggle */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper .form-control {
+            padding-right: 44px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted, #94a3b8);
+            font-size: 1rem;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .password-toggle:hover {
+            color: var(--text-secondary, #64748b);
+        }
+
+        /* ── Login Options ─────────────────────────────────────────────── */
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 0.8125rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-secondary, #64748b);
+        }
+
+        .remember-me input[type="checkbox"] {
+            accent-color: var(--primary, #3b82f6);
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: var(--primary, #3b82f6);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ── Login Button ──────────────────────────────────────────────── */
+        .btn-login {
+            width: 100%;
+            padding: 12px 28px;
+            border-radius: var(--radius-sm, 8px);
+            border: none;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: inherit;
+            background: var(--primary, #3b82f6);
+            color: white;
+            transition: background 0.2s;
+        }
+
+        .btn-login:hover {
+            background: var(--primary-hover, #2563eb);
+        }
+
+        /* ── Error Message ─────────────────────────────────────────────── */
+        .login-error {
+            display: none;
+            background: var(--danger-light, #fef2f2);
+            color: var(--danger, #ef4444);
+            border: 1px solid var(--danger, #ef4444);
+            border-radius: var(--radius-sm, 8px);
+            padding: 10px 14px;
+            font-size: 0.875rem;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .login-error.visible {
+            display: block;
+        }
+
+        /* ── Demo Accounts Section ─────────────────────────────────────── */
+        .demo-accounts {
+            margin-top: 32px;
+        }
+
+        .demo-accounts-title {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted, #94a3b8);
+            margin-bottom: 12px;
+        }
+
+        .demo-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .demo-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border: 1px solid var(--border, #e2e8f0);
+            border-radius: var(--radius-sm, 8px);
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .demo-card:hover {
+            border-color: var(--primary, #3b82f6);
+            background: var(--primary-light, #eff6ff);
+        }
+
+        .demo-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .demo-card-icon.hr {
+            background: var(--primary-light, #eff6ff);
+            color: var(--primary, #3b82f6);
+        }
+
+        .demo-card-icon.broker {
+            background: var(--success-light, #f0fdf4);
+            color: var(--success, #22c55e);
+        }
+
+        .demo-card-info {
+            flex: 1;
+        }
+
+        .demo-card-role {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text, #1e293b);
+            margin-bottom: 2px;
+        }
+
+        .demo-card-creds {
+            font-size: 0.75rem;
+            color: var(--text-secondary, #64748b);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Login Header -->
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-bolt"></i> HireFlow
+                </div>
+                <p class="login-subtitle">HR & Recruitment Management</p>
+            </div>
+
+            <!-- Login Form -->
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Email Address</label>
+                    <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe"> Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Log In
+                </button>
+
+                <div class="login-error" id="loginError"></div>
+            </form>
+
+            <!-- Demo Accounts -->
+            <div class="demo-accounts">
+                <div class="demo-accounts-title">Demo Accounts</div>
+                <div class="demo-cards">
+                    <div class="demo-card" data-email="admin@hireflow.com" data-password="demo123">
+                        <div class="demo-card-icon hr">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="demo-card-info">
+                            <div class="demo-card-role">HR Admin</div>
+                            <div class="demo-card-creds">admin@hireflow.com / demo123</div>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--text-muted);"></i>
+                    </div>
+                    <div class="demo-card" data-email="broker1@hireflow.com" data-password="demo123">
+                        <div class="demo-card-icon broker">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="demo-card-info">
+                            <div class="demo-card-role">Broker</div>
+                            <div class="demo-card-creds">broker1@hireflow.com / demo123</div>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--text-muted);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts (order matters!) -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/services.js"></script>
+    <script src="js/auth.js"></script>
+    <!-- NO navigation.js or app.js needed for login page -->
+
+    <script>
+        /**
+         * Login Page Script
+         * 
+         * Handles form submission, demo account auto-fill, password visibility
+         * toggle, and auto-redirect for already authenticated users.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize demo data in localStorage
+            initializeData();
+
+            // If the user is already authenticated, redirect to their dashboard
+            if (Auth.isAuthenticated()) {
+                const user = Auth.getCurrentUser();
+                if (user.role === 'hr') {
+                    window.location.href = 'pages/hr-dashboard.html';
+                } else if (user.role === 'broker') {
+                    window.location.href = 'pages/broker-dashboard.html';
+                }
+                return;
+            }
+
+            // DOM references
+            const loginForm = document.getElementById('loginForm');
+            const emailInput = document.getElementById('loginEmail');
+            const passwordInput = document.getElementById('loginPassword');
+            const loginError = document.getElementById('loginError');
+            const passwordToggle = document.getElementById('passwordToggle');
+            const demoCards = document.querySelectorAll('.demo-card');
+
+            // ── Form Submit ───────────────────────────────────────────
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const email = emailInput.value.trim();
+                const password = passwordInput.value.trim();
+
+                // Basic validation
+                if (!email || !password) {
+                    showError('Please enter both email and password.');
+                    return;
+                }
+
+                // Attempt login
+                const result = Auth.login(email, password);
+
+                if (result.success) {
+                    // Redirect based on role
+                    if (result.user.role === 'hr') {
+                        window.location.href = 'pages/hr-dashboard.html';
+                    } else if (result.user.role === 'broker') {
+                        window.location.href = 'pages/broker-dashboard.html';
+                    }
+                } else {
+                    showError(result.error);
+                }
+            });
+
+            // ── Password Visibility Toggle ────────────────────────────
+            passwordToggle.addEventListener('click', () => {
+                const isPassword = passwordInput.type === 'password';
+                passwordInput.type = isPassword ? 'text' : 'password';
+
+                const icon = passwordToggle.querySelector('i');
+                icon.className = isPassword ? 'fas fa-eye-slash' : 'fas fa-eye';
+            });
+
+            // ── Demo Card Auto-Fill ───────────────────────────────────
+            demoCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const email = card.getAttribute('data-email');
+                    const password = card.getAttribute('data-password');
+
+                    emailInput.value = email;
+                    passwordInput.value = password;
+
+                    // Clear any previous error
+                    hideError();
+                });
+            });
+
+            /**
+             * Show an error message below the login form.
+             * @param {string} message - The error text to display.
+             */
+            function showError(message) {
+                loginError.textContent = message;
+                loginError.classList.add('visible');
+            }
+
+            /**
+             * Hide the error message.
+             */
+            function hideError() {
+                loginError.textContent = '';
+                loginError.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>

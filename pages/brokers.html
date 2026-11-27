@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brokers Management - HireFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-bar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="topSearchInput" placeholder="Quick search broker agencies...">
+                </div>
+                <div class="top-bar-right">
+                    <button class="notification-btn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">HR</div>
+                        <span class="user-name" id="userName">Sarah Mitchell</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <hr>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-area" id="contentArea">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Recruitment Broker Partners</h1>
+                        <p class="text-muted" style="margin-top: 4px;">Manage third-party recruitment agencies, partner performance, and sourcing activity.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" onclick="openAddBrokerModal()">
+                            <i class="fas fa-user-plus"></i> Onboard New Broker
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters & Search Toolbar -->
+                <div class="filters-bar">
+                    <div class="search-input-group">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="brokerSearch" placeholder="Search by broker name, company agency, or email...">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterBrokerStatus">Account Status</label>
+                        <select id="filterBrokerStatus" class="form-select">
+                            <option value="">All Statuses</option>
+                            <option value="active">Active Agencies</option>
+                            <option value="inactive">Inactive / Suspended</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group" style="align-self: flex-end;">
+                        <button class="btn btn-secondary btn-sm" id="resetBrokerFiltersBtn" title="Reset filters">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Brokers Table Card -->
+                <div class="card">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Broker ID</th>
+                                    <th>Representative & Agency</th>
+                                    <th>Contact Information</th>
+                                    <th>Account Status</th>
+                                    <th style="text-align: center;">Total Candidates</th>
+                                    <th style="text-align: center;">Placements (Hired)</th>
+                                    <th>Partner Since</th>
+                                    <th style="text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="brokersTableBody">
+                                <!-- Populated dynamically by brokers.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add / Edit Broker Modal -->
+    <div class="modal-overlay" id="brokerFormModal">
+        <div class="modal modal-md">
+            <div class="modal-header">
+                <h3 id="brokerModalTitle">Onboard New Broker Partner</h3>
+                <button class="modal-close" onclick="App.closeModal('brokerFormModal')">&times;</button>
+            </div>
+            <form id="brokerForm">
+                <div class="modal-body">
+                    <input type="hidden" id="brokerEditId">
+
+                    <div class="form-group">
+                        <label class="form-label">Agency / Company Name *</label>
+                        <input type="text" class="form-control" id="brokerCompany" required placeholder="e.g. Apex Talent Solutions">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Primary Representative Full Name *</label>
+                        <input type="text" class="form-control" id="brokerName" required placeholder="e.g. Michael Thorne">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email Address (Login) *</label>
+                            <input type="email" class="form-control" id="brokerEmail" required placeholder="e.g. m.thorne@apextalent.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="text" class="form-control" id="brokerPhone" required placeholder="e.g. +1-555-0391">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Initial Account Status</label>
+                        <select class="form-control form-select" id="brokerAccountStatus">
+                            <option value="active">Active (Permitted to submit candidates)</option>
+                            <option value="inactive">Inactive / Suspended</option>
+                        </select>
+                    </div>
+
+                    <div class="form-text" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 10px; color: var(--text-secondary);">
+                        <i class="fas fa-key" style="color: var(--primary); margin-right: 6px;"></i>
+                        A portal login account will be automatically provisioned with the demo password <code>demo123</code>.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="App.closeModal('brokerFormModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveBrokerBtn">Save Broker Partner</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Broker Details & Performance Dossier Modal -->
+    <div class="modal-overlay" id="brokerDetailModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3>Broker Partner Performance Dossier</h3>
+                <button class="modal-close" onclick="App.closeModal('brokerDetailModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="brokerDetailContent">
+                <!-- Dynamically populated -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeModal('brokerDetailModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reusable Confirm Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3>Confirm Action</h3>
+                <button class="modal-close" onclick="App.closeModal('confirmModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeModal('confirmModal')">Cancel</button>
+                <button class="btn btn-danger" id="confirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Core Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/services.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/app.js"></script>
+
+    <!-- Page Specific Script -->
+    <script src="../js/brokers.js"></script>
+</body>
+</html>

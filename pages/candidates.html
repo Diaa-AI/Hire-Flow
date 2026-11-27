@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidates Management - HireFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-bar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="topSearchInput" placeholder="Quick candidate search...">
+                </div>
+                <div class="top-bar-right">
+                    <button class="notification-btn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <span class="user-name" id="userName">User</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <hr>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-area" id="contentArea">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title" id="candidatesPageTitle">Candidates Roster</h1>
+                        <p class="text-muted" id="candidatesPageSubtitle" style="margin-top: 4px;">Manage applicant profiles, qualifications, and recruitment history.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" onclick="openAddCandidateModal()">
+                            <i class="fas fa-plus"></i> Add New Candidate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters & Search Toolbar -->
+                <div class="filters-bar">
+                    <div class="search-input-group">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="candidateSearch" placeholder="Search by name, email, or phone number...">
+                    </div>
+
+                    <div class="filter-group" id="brokerFilterGroup">
+                        <label for="filterBroker">Broker Agency</label>
+                        <select id="filterBroker" class="form-select">
+                            <option value="">All Brokers</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterExperience">Experience</label>
+                        <select id="filterExperience" class="form-select">
+                            <option value="">Any Experience</option>
+                            <option value="entry">Entry Level (0-2 yrs)</option>
+                            <option value="mid">Mid Level (3-5 yrs)</option>
+                            <option value="senior">Senior (6+ yrs)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="sortBy">Sort By</label>
+                        <select id="sortBy" class="form-select">
+                            <option value="createdAt-desc">Newest First</option>
+                            <option value="createdAt-asc">Oldest First</option>
+                            <option value="fullName-asc">Name (A-Z)</option>
+                            <option value="fullName-desc">Name (Z-A)</option>
+                            <option value="experience-desc">Most Experienced</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group" style="align-self: flex-end;">
+                        <button class="btn btn-secondary btn-sm" id="resetFiltersBtn" title="Reset all filters">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Candidates Table Card -->
+                <div class="card">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="id">ID <i class="fas fa-sort sort-icon"></i></th>
+                                    <th class="sortable" data-sort="fullName">Candidate <i class="fas fa-sort sort-icon"></i></th>
+                                    <th>Contact Info</th>
+                                    <th class="sortable" data-sort="age">Age <i class="fas fa-sort sort-icon"></i></th>
+                                    <th class="sortable" data-sort="experience">Exp <i class="fas fa-sort sort-icon"></i></th>
+                                    <th id="brokerColHeader">Broker</th>
+                                    <th class="sortable" data-sort="createdAt">Registered <i class="fas fa-sort sort-icon"></i></th>
+                                    <th style="text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="candidatesTableBody">
+                                <!-- Populated dynamically by candidates.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div id="candidatesPagination" class="pagination" style="padding-bottom: 20px;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add / Edit Candidate Modal -->
+    <div class="modal-overlay" id="candidateFormModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 id="candidateModalTitle">Add Candidate</h3>
+                <button class="modal-close" onclick="App.closeModal('candidateFormModal')">&times;</button>
+            </div>
+            <form id="candidateForm">
+                <div class="modal-body">
+                    <input type="hidden" id="candidateEditId">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="candFullName" required placeholder="e.g. Alexander Vance">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="candEmail" required placeholder="e.g. alex.vance@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="text" class="form-control" id="candPhone" required placeholder="e.g. +1-555-0199">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Age *</label>
+                            <input type="number" class="form-control" id="candAge" min="18" max="75" required placeholder="e.g. 29">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Years of Experience *</label>
+                            <input type="number" class="form-control" id="candExperience" min="0" max="40" required placeholder="e.g. 5">
+                        </div>
+                        <div class="form-group" id="candBrokerGroup">
+                            <label class="form-label">Assign to Broker *</label>
+                            <select class="form-control form-select" id="candBrokerSelect">
+                                <!-- Options populated by JS -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Residential Address</label>
+                        <input type="text" class="form-control" id="candAddress" placeholder="e.g. 742 Evergreen Terrace, Springfield, IL">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Education / Degree *</label>
+                        <input type="text" class="form-control" id="candEducation" required placeholder="e.g. B.S. in Computer Science, MIT">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Previous Work Experience Summary</label>
+                        <textarea class="form-control" id="candPreviousWork" rows="3" placeholder="e.g. Software Engineer at InnovateTech (3 years), Junior Dev at SoftCo (2 years)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">CV / Resume Document (Mock Upload)</label>
+                        <div style="border: 2px dashed var(--border); padding: 16px; border-radius: var(--radius-sm); text-align: center; background: #f8fafc;">
+                            <i class="fas fa-file-pdf" style="font-size: 1.5rem; color: var(--danger); margin-bottom: 8px;"></i>
+                            <div style="font-size: 0.8125rem; font-weight: 500;" id="candCvFileName">Upload candidate PDF or DOCX file</div>
+                            <input type="file" id="candCvFileInput" accept=".pdf,.docx,.doc" style="display: none;">
+                            <button type="button" class="btn btn-secondary btn-sm" style="margin-top: 8px;" onclick="document.getElementById('candCvFileInput').click()">
+                                Choose File
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Recruiter Notes</label>
+                        <textarea class="form-control" id="candNotes" rows="2" placeholder="Optional recruiter comments, screening impressions..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="App.closeModal('candidateFormModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveCandidateBtn">Save Candidate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Candidate View Details & History Modal -->
+    <div class="modal-overlay" id="candidateViewModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3>Candidate Profile & Application History</h3>
+                <button class="modal-close" onclick="App.closeModal('candidateViewModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="candidateViewContent">
+                <!-- Dynamically populated -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeModal('candidateViewModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reusable Confirm Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3>Confirm Action</h3>
+                <button class="modal-close" onclick="App.closeModal('confirmModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeModal('confirmModal')">Cancel</button>
+                <button class="btn btn-danger" id="confirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Core Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/services.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/app.js"></script>
+
+    <!-- Page Specific Script -->
+    <script src="../js/candidates.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - HireFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-bar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search settings...">
+                </div>
+                <div class="top-bar-right">
+                    <button class="notification-btn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <span class="user-name" id="userName">User</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <hr>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-area" id="contentArea">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Application Settings</h1>
+                        <p class="text-muted" style="margin-top: 4px;">Configure workspace preferences, notification feeds, and prototype data state.</p>
+                    </div>
+                </div>
+
+                <div style="max-width: 800px;">
+                    <!-- Display & Regional Preferences -->
+                    <div class="card" style="margin-bottom: 24px;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-desktop" style="color: var(--primary); margin-right: 8px;"></i> Display & Workspace Preferences</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Date Display Format</label>
+                                    <select class="form-control form-select" id="prefDateFormat">
+                                        <option value="MMM DD, YYYY" selected>MMM DD, YYYY (e.g. Jun 15, 2024)</option>
+                                        <option value="YYYY-MM-DD">YYYY-MM-DD (ISO 8601)</option>
+                                        <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Default Table Rows per Page</label>
+                                    <select class="form-control form-select" id="prefRowsPerPage">
+                                        <option value="10" selected>10 rows per page</option>
+                                        <option value="25">25 rows per page</option>
+                                        <option value="50">50 rows per page</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">Primary Currency</label>
+                                <select class="form-control form-select" id="prefCurrency" style="max-width: 300px;">
+                                    <option value="USD" selected>USD ($) - US Dollar</option>
+                                    <option value="EUR">EUR (€) - Euro</option>
+                                    <option value="GBP">GBP (£) - British Pound</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notification Preferences -->
+                    <div class="card" style="margin-bottom: 24px;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bell" style="color: var(--primary); margin-right: 8px;"></i> Notification Preferences</h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="display: flex; flex-direction: column; gap: 16px;">
+                                <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+                                    <input type="checkbox" id="notifAppStatus" checked style="margin-top: 3px; accent-color: var(--primary); width: 16px; height: 16px;">
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 0.875rem;">Application Status Progression Alerts</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Receive in-app alerts whenever an application advances or its status changes.</div>
+                                    </div>
+                                </label>
+
+                                <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+                                    <input type="checkbox" id="notifNewJob" checked style="margin-top: 3px; accent-color: var(--primary); width: 16px; height: 16px;">
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 0.875rem;">New Job Requisitions</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Get notified immediately when a new open requisition is posted by HR.</div>
+                                    </div>
+                                </label>
+
+                                <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+                                    <input type="checkbox" id="notifWeeklyDigest" checked style="margin-top: 3px; accent-color: var(--primary); width: 16px; height: 16px;">
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 0.875rem;">Weekly Hiring Intelligence Digest</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Periodic performance summary and conversion analytics roundup.</div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div style="text-align: right; margin-top: 20px;">
+                                <button class="btn btn-primary btn-sm" onclick="saveSettings()">
+                                    <i class="fas fa-save"></i> Save Preferences
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prototype Demo Data & System State -->
+                    <div class="card" style="border: 1px solid #fed7aa;">
+                        <div class="card-header flex-between" style="background: #fff7ed;">
+                            <h3 style="color: #9a3412;"><i class="fas fa-database" style="margin-right: 8px;"></i> Prototype Data Management</h3>
+                            <span class="badge" style="background: #ffedd5; color: #c2410c;">LocalStorage Engine</span>
+                        </div>
+                        <div class="card-body">
+                            <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 20px;">
+                                In this frontend prototype, candidate records, applications, jobs, and partner brokers are held securely in your browser's <code>localStorage</code>. You can reset to initial seed data or backup state below.
+                            </p>
+
+                            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                                <button class="btn btn-secondary" onclick="exportDataBackup()">
+                                    <i class="fas fa-file-export"></i> Backup State (JSON)
+                                </button>
+                                <button class="btn btn-danger" onclick="triggerResetData()">
+                                    <i class="fas fa-trash-restore"></i> Reset to Factory Demo Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Reusable Confirm Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3>Confirm Action</h3>
+                <button class="modal-close" onclick="App.closeModal('confirmModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeModal('confirmModal')">Cancel</button>
+                <button class="btn btn-danger" id="confirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Core Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/services.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = App.init();
+            if (!currentUser) return;
+
+            Navigation.setActive('settings');
+
+            // Load saved settings if any
+            const savedSettings = JSON.parse(localStorage.getItem('hf_settings') || '{}');
+            if (savedSettings.dateFormat) document.getElementById('prefDateFormat').value = savedSettings.dateFormat;
+            if (savedSettings.rowsPerPage) document.getElementById('prefRowsPerPage').value = savedSettings.rowsPerPage;
+            if (savedSettings.currency) document.getElementById('prefCurrency').value = savedSettings.currency;
+            if (savedSettings.notifAppStatus !== undefined) document.getElementById('notifAppStatus').checked = savedSettings.notifAppStatus;
+            if (savedSettings.notifNewJob !== undefined) document.getElementById('notifNewJob').checked = savedSettings.notifNewJob;
+            if (savedSettings.notifWeeklyDigest !== undefined) document.getElementById('notifWeeklyDigest').checked = savedSettings.notifWeeklyDigest;
+        });
+
+        function saveSettings() {
+            const settings = {
+                dateFormat: document.getElementById('prefDateFormat').value,
+                rowsPerPage: document.getElementById('prefRowsPerPage').value,
+                currency: document.getElementById('prefCurrency').value,
+                notifAppStatus: document.getElementById('notifAppStatus').checked,
+                notifNewJob: document.getElementById('notifNewJob').checked,
+                notifWeeklyDigest: document.getElementById('notifWeeklyDigest').checked
+            };
+            localStorage.setItem('hf_settings', JSON.stringify(settings));
+            App.showToast('Settings & preferences saved successfully!', 'success');
+        }
+
+        function triggerResetData() {
+            App.confirm('Are you sure you want to restore all demo data back to factory defaults? All newly created candidates, jobs, and modified applications will be reset.', () => {
+                resetData();
+                App.showToast('Demo data successfully restored to factory defaults!', 'success');
+                setTimeout(() => window.location.reload(), 800);
+            });
+        }
+
+        function exportDataBackup() {
+            const state = {
+                users: getData('users'),
+                brokers: getData('brokers'),
+                candidates: getData('candidates'),
+                jobs: getData('jobs'),
+                applications: getData('applications'),
+                exportedAt: new Date().toISOString()
+            };
+
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+            const dlAnchorElem = document.createElement('a');
+            dlAnchorElem.setAttribute("href", dataStr);
+            dlAnchorElem.setAttribute("download", `HireFlow_Backup_${new Date().toISOString().split('T')[0]}.json`);
+            dlAnchorElem.click();
+
+            App.showToast('Complete state JSON backup exported!', 'success');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+/* ==========================================================================
+   HireFlow — HR & Recruitment Management System
+   Responsive Layout & Breakpoint Stylesheet
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Tablet Breakpoint (max-width: 1024px)
+   ========================================================================== */
+@media screen and (max-width: 1024px) {
+  /* Layout: Off-canvas sidebar */
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: none;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .sidebar-toggle {
+    display: flex;
+  }
+
+  .sidebar-overlay.active {
+    display: block;
+  }
+
+  /* Grid Layouts */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .jobs-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  /* Modals */
+  .modal {
+    max-width: 90%;
+  }
+}
+
+/* ==========================================================================
+   2. Mobile Breakpoint (max-width: 768px)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+  /* Content & Top Bar */
+  .content-area {
+    padding: 16px;
+  }
+
+  .top-bar {
+    padding: 0 16px;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .search-bar {
+    display: none;
+  }
+
+  /* Page Header */
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .page-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .page-actions .btn {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  /* Grid Layouts */
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .jobs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Filters */
+  .filters-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .filter-group {
+    width: 100%;
+  }
+
+  .filter-group select,
+  .filter-group input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-input-group {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Tables */
+  .data-table {
+    font-size: 0.8125rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px 12px;
+  }
+
+  /* Cards */
+  .card-header {
+    padding: 14px 16px;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .chart-body {
+    height: 240px;
+    padding: 16px;
+  }
+
+  /* Modals */
+  .modal {
+    max-width: calc(100% - 32px);
+    margin: 16px;
+    border-radius: 12px;
+  }
+
+  .modal-header {
+    padding: 16px 20px;
+  }
+
+  .modal-body {
+    padding: 16px 20px;
+  }
+
+  .modal-footer {
+    padding: 14px 20px;
+  }
+
+  /* Login Card */
+  .login-card {
+    margin: 16px;
+    padding: 24px 20px;
+  }
+
+  /* Toasts */
+  .toast-container {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+  }
+
+  .toast {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ==========================================================================
+   3. Small Mobile Breakpoint (max-width: 480px)
+   ========================================================================== */
+@media screen and (max-width: 480px) {
+  /* Typography */
+  .page-title {
+    font-size: 1.25rem;
+  }
+
+  /* Stat Cards */
+  .stat-card {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+
+  /* Buttons & Button Groups */
+  .btn-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-group .btn {
+    width: 100%;
+  }
+
+  .page-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .page-actions .btn {
+    width: 100%;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    font-size: 0.8125rem;
+  }
+
+  .btn-lg {
+    padding: 10px 20px;
+    font-size: 0.9375rem;
+  }
+
+  /* Modals */
+  .modal-footer {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+  }
+
+  /* Pagination */
+  .pagination {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .page-btn {
+    min-width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+    padding: 0 4px;
+  }
+
+  .page-info {
+    width: 100%;
+    text-align: center;
+    margin: 4px 0;
+  }
+
+  /* Demo Accounts */
+  .demo-account-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .login-card {
+    padding: 20px 16px;
+  }
+
+  .login-logo {
+    font-size: 1.625rem;
+  }
+
+  .login-options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Job Cards */
+  .job-card-header,
+  .job-card-body,
+  .job-card-footer {
+    padding: 12px 14px;
+  }
+
+  .job-meta {
+    gap: 8px 12px;
+    font-size: 0.75rem;
+  }
+
+  /* Table Actions */
+  .table-actions {
+    flex-wrap: wrap;
+  }
+}

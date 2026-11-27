@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Broker Dashboard - HireFlow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-bar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="brokerSearchInput" placeholder="Search my candidates, applied jobs...">
+                </div>
+                <div class="top-bar-right">
+                    <button class="notification-btn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">2</span>
+                    </button>
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">AA</div>
+                        <span class="user-name" id="userName">Ahmed Al-Rashid</span>
+                        <i class="fas fa-chevron-down"></i>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <hr>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-area" id="contentArea">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Broker Partner Portal</h1>
+                        <p class="text-muted" id="brokerWelcomeSubtitle" style="margin-top: 4px;">Track your candidates, job submissions, and placement performance.</p>
+                    </div>
+                    <div class="page-actions">
+                        <a href="candidates.html?action=new" class="btn btn-secondary">
+                            <i class="fas fa-user-plus"></i> Add Candidate
+                        </a>
+                        <a href="jobs.html" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Browse Open Jobs
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 7 Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statBrokerCandidates">0</div>
+                            <div class="stat-label">Candidates Submitted</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statBrokerApplications">0</div>
+                            <div class="stat-label">Total Applications</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statBrokerPending">0</div>
+                            <div class="stat-label">Pending Review</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statBrokerAccepted">0</div>
+                            <div class="stat-label">Accepted Candidates</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statBrokerRejected">0</div>
+                            <div class="stat-label">Rejected Candidates</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon cyan">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statBrokerTraining">0</div>
+                            <div class="stat-label">Under Training</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="statBrokerHired">0</div>
+                            <div class="stat-label">Successful Placements</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Broker Analytics & Performance Grid -->
+                <div class="charts-grid" style="margin-bottom: 24px;">
+                    <!-- Status Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header flex-between">
+                            <h3><i class="fas fa-chart-pie" style="color: var(--primary); margin-right: 8px;"></i> My Applications Status</h3>
+                            <span class="text-muted" style="font-size: 0.75rem;">Status Distribution</span>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="chartBrokerStatus"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Performance Scorecard -->
+                    <div class="card">
+                        <div class="chart-header flex-between">
+                            <h3><i class="fas fa-medal" style="color: var(--primary); margin-right: 8px;"></i> Placement Performance</h3>
+                            <span class="badge badge-active">Active Partner</span>
+                        </div>
+                        <div class="card-body" style="padding-top: 16px;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                                <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; text-align: center;">
+                                    <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Acceptance Rate</div>
+                                    <div style="font-size: 2rem; font-weight: 700; color: var(--success); margin-top: 4px;" id="brokerAcceptanceRate">0%</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px;">Candidates offered</div>
+                                </div>
+                                <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; text-align: center;">
+                                    <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Placement Rate</div>
+                                    <div style="font-size: 2rem; font-weight: 700; color: var(--primary); margin-top: 4px;" id="brokerPlacementRate">0%</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px;">Successfully hired</div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 12px;">
+                                <div class="flex-between" style="font-size: 0.8125rem; margin-bottom: 6px;">
+                                    <span style="font-weight: 500;">Hiring Success Pipeline</span>
+                                    <span id="pipelineProgressLabel" style="color: var(--text-secondary);">0 / 0 Hired</span>
+                                </div>
+                                <div style="width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                    <div id="pipelineProgressBar" style="height: 100%; width: 0%; background: var(--success); transition: width 0.6s ease;"></div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 20px; font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.5; background: #eff6ff; padding: 12px; border-radius: var(--radius-sm); border: 1px solid #dbeafe;">
+                                <i class="fas fa-info-circle" style="color: var(--primary); margin-right: 6px;"></i>
+                                Candidates under your broker account are exclusively visible to you and the HR admin team. Check available jobs below to submit new talent.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Column Layout: Recent Applications & Available Jobs -->
+                <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px;">
+                    <!-- My Recent Applications -->
+                    <div class="card">
+                        <div class="card-header flex-between">
+                            <div>
+                                <h3>My Recent Submissions</h3>
+                                <p class="text-muted" style="font-size: 0.8125rem; margin-top: 2px;">Status updates on candidates you've put forward</p>
+                            </div>
+                            <a href="applications.html" class="btn btn-secondary btn-sm">
+                                View All <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Candidate</th>
+                                        <th>Job Title</th>
+                                        <th>Applied Date</th>
+                                        <th>Status</th>
+                                        <th style="text-align: right;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="brokerRecentAppsBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Available Jobs Quick Browse -->
+                    <div class="card">
+                        <div class="card-header flex-between">
+                            <div>
+                                <h3>Open Positions</h3>
+                                <p class="text-muted" style="font-size: 0.8125rem; margin-top: 2px;">Submit your qualified candidates today</p>
+                            </div>
+                            <a href="jobs.html" class="btn btn-secondary btn-sm">
+                                All Jobs <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="card-body" style="padding: 16px;" id="brokerOpenJobsList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Application Detail Modal with Timeline (Read-only for broker) -->
+    <div class="modal-overlay" id="appDetailModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3>Application Details & Timeline</h3>
+                <button class="modal-close" onclick="App.closeModal('appDetailModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="appModalContent">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeModal('appDetailModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Candidate for Job Modal -->
+    <div class="modal-overlay" id="submitCandidateModal">
+        <div class="modal modal-md">
+            <div class="modal-header">
+                <h3>Submit Candidate for Job</h3>
+                <button class="modal-close" onclick="App.closeModal('submitCandidateModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 16px;">
+                    <div style="font-weight: 600; font-size: 0.9375rem;" id="submitModalJobTitle">Software Engineer</div>
+                    <div style="font-size: 0.8125rem; color: var(--text-secondary);" id="submitModalJobMeta">Engineering • Full-time</div>
+                </div>
+                <form id="submitCandidateForm">
+                    <input type="hidden" id="submitModalJobId">
+                    <div class="form-group">
+                        <label class="form-label">Select Candidate from Your Roster *</label>
+                        <select class="form-control form-select" id="submitModalCandidateSelect" required>
+                            <option value="">-- Choose Candidate --</option>
+                        </select>
+                        <div class="form-text">Only candidates assigned to your agency are shown.</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Submission Notes for HR (Optional)</label>
+                        <textarea class="form-control" id="submitModalNotes" rows="3" placeholder="Highlight why this candidate is an excellent match for this position..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeModal('submitCandidateModal')">Cancel</button>
+                <button class="btn btn-primary" id="confirmCandidateSubmitBtn">Submit Candidate</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reusable Confirm Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3>Confirm Action</h3>
+                <button class="modal-close" onclick="App.closeModal('confirmModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="App.closeModal('confirmModal')">Cancel</button>
+                <button class="btn btn-danger" id="confirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Core Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/services.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script src="../js/app.js"></script>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Page Specific Script -->
+    <script src="../js/broker-dashboard.js"></script>
+</body>
+</html>
